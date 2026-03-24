@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Brandfriend | Vipin</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: #0b0b0b;
+  color: #fff;
+  scroll-behavior: smooth;
+}
+
+section {
+  padding: 120px 10%;
+}
+
+h1, h2 {
+  font-family: 'Playfair Display', serif;
+}
+
+.hero {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hero h1 {
+  font-size: 4rem;
+  max-width: 700px;
+  line-height: 1.2;
+}
+
+.hero p {
+  margin-top: 20px;
+  color: #aaa;
+}
+
+.btn {
+  margin-top: 30px;
+  padding: 12px 28px;
+  border: 1px solid #fff;
+  text-decoration: none;
+  color: #fff;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: #fff;
+  color: #000;
+}
+
+.fade {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: 1s ease;
+}
+
+.fade.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.card {
+  margin-top: 30px;
+  padding: 30px;
+  border: 1px solid #222;
+  transition: 0.3s;
+}
+
+.card:hover {
+  border-color: #888;
+}
+
+.footer {
+  text-align: center;
+  padding: 80px 20px;
+  color: #777;
+}
+</style>
+</head>
+
+<body>
+
+<section class="hero">
+  <h1>I don’t work with brands.<br>I get into relationships with them.</h1>
+  <p>Hi, I’m Vipin — The Brandfriend.</p>
+  <a href="#contact" class="btn">Let’s build something</a>
+</section>
+
+<section class="fade">
+  <h2>About</h2>
+  <p>I don’t chase trends. I understand people. And I build brands they fall for.</p>
+</section>
+
+<section class="fade">
+  <h2>What I Do</h2>
+  <div class="card">Understanding You</div>
+  <div class="card">Making You Attractive</div>
+  <div class="card">Keeping You Relevant</div>
+</section>
+
+<section class="fade">
+  <h2>Selected Relationships</h2>
+  <div class="card">Worbay — Making fire safety feel human</div>
+  <div class="card">Sky Stories — Selling aspiration, not apartments</div>
+</section>
+
+<section id="contact" class="fade">
+  <h2>Let’s see where this goes…</h2>
+  <p>Email: your@email.com</p>
+</section>
+
+<div class="footer">
+  © 2026 Vipin — Brandfriend
+</div>
+
+<script>
+const faders = document.querySelectorAll('.fade');
+
+const appearOptions = {
+  threshold: 0.2
+};
+
+const appearOnScroll = new IntersectionObserver(function(entries, observer) {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    entry.target.classList.add('show');
+    observer.unobserve(entry.target);
+  });
+}, appearOptions);
+
+faders.forEach(fader => {
+  appearOnScroll.observe(fader);
+});
+</script>
+
+</body>
+</html>
